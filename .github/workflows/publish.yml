@@ -1,0 +1,38 @@
+name: Publish Poster Wall
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and prepare gallery
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          curl --fail --location --retry 3 --max-time 240 --user-agent 'Mozilla/5.0' 'https://app.box.com/shared/static/bvr1wivfbyl6nnqay10hyc1jmga8tbym.zip' -o /tmp/posters.zip
+          unzip -t /tmp/posters.zip | tail -2
+          unzip -q /tmp/posters.zip -d /tmp/poster-input
+          python3 scripts/build.py /tmp/poster-input _site
+          echo "Generated files:"
+          find _site -type f | wc -l
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
