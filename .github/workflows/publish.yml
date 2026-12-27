@@ -18,16 +18,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download and prepare gallery
+      - name: Prepare original gallery
         shell: bash
         run: |
           set -euo pipefail
+          test -f site/index.html
+          test -d site/images
+          test -d site/thumbs
           mkdir -p _site
-          curl --fail --location --retry 3 --max-time 240 --user-agent 'Mozilla/5.0' 'https://app.box.com/shared/static/bvr1wivfbyl6nnqay10hyc1jmga8tbym.zip' -o /tmp/posters.zip
-          unzip -t /tmp/posters.zip | tail -2
-          unzip -q /tmp/posters.zip -d /tmp/poster-input
-          python3 scripts/build.py /tmp/poster-input _site
-          echo "Generated files:"
+          cp -R site/. _site/
+          echo "Gallery files:"
           find _site -type f | wc -l
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
