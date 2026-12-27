@@ -11,8 +11,8 @@ import sys
 import tempfile
 
 HOME = Path.home()
-REPO = HOME / "Desktop" / "poster-wall"
-INBOX = HOME / "Desktop" / "Additional"
+REPO = HOME / ".poster-wall"
+INBOX = HOME / "Desktop" / "PicsToPublish"
 SITE = REPO / "site"
 PATTERN = re.compile(r"(const\s+files\s*=\s*)(\[[^;]*\])(\s*;)", re.S)
 
@@ -31,7 +31,7 @@ def resize(source, destination, max_px, quality):
 
 def main():
     if not (REPO / ".git").exists() or not (SITE / "index.html").exists():
-        raise RuntimeError("Не найдена рабочая копия ~/Desktop/poster-wall.")
+        raise RuntimeError("Не найдена рабочая копия ~/.poster-wall.")
     if not INBOX.is_dir():
         INBOX.mkdir(parents=True)
         return "Создана папка PicsToPublish. Положите в нее постеры JPG и запустите еще раз."
