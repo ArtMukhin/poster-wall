@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Poster Wall: prepare and publish new JPEG posters from ~/Desktop/Additional."""
+"""Poster Wall: prepare and publish new JPEG posters from ~/Desktop/PicsToPublish."""
 import hashlib
 import json
 import os
@@ -34,7 +34,7 @@ def main():
         raise RuntimeError("Не найдена рабочая копия ~/Desktop/poster-wall.")
     if not INBOX.is_dir():
         INBOX.mkdir(parents=True)
-        return "Создана папка Additional. Положите в нее постеры JPG и запустите еще раз."
+        return "Создана папка PicsToPublish. Положите в нее постеры JPG и запустите еще раз."
     if run("git", "status", "--porcelain"):
         raise RuntimeError("В репозитории есть несохраненные изменения. Автопубликация остановлена.")
     run("git", "pull", "--ff-only", "origin", "main")
