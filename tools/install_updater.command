@@ -22,4 +22,4 @@ end run
 APPLESCRIPT
 /usr/bin/osacompile -o "$APP" "$TMP"
 echo "Приложение установлено: $APP"
-echo "Положите JPG в ~/Desktop/Additional и дважды нажмите POSTER WALL UPDATER.app"
+echo "Положите JPG в ~/Desktop/PicsToPublish и дважды нажмите POSTER WALL UPDATER.app"
